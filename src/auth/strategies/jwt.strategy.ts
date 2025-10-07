@@ -5,7 +5,7 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { UserService } from '../../user/user.service';
 
 export interface JwtPayload {
-  sub: number;
+  sub: string;
   email: string;
   iat?: number;
   exp?: number;
@@ -29,7 +29,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     if (!user) {
       throw new UnauthorizedException('User not found');
     }
-    
+
     // Remove password from user object
     const { password, ...userWithoutPassword } = user;
     return userWithoutPassword;

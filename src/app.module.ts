@@ -7,7 +7,10 @@ import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
-import databaseConfig from './config/database.config';
+import { AppConfigModule } from './app-config/app-config.module';
+import { ProjectModule } from './project/project.module';
+import { IpsModule } from './ips/ips.module';
+import { databaseConfig } from './common';
 
 @Module({
   imports: [
@@ -23,6 +26,9 @@ import databaseConfig from './config/database.config';
     }),
     UserModule,
     AuthModule,
+    AppConfigModule,
+    ProjectModule,
+    IpsModule,
   ],
   controllers: [AppController],
   providers: [

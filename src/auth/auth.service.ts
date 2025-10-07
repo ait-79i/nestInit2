@@ -14,7 +14,7 @@ export class AuthService {
     private readonly userService: UserService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
-  ) {}
+  ) { }
 
   async register(registerDto: RegisterDto): Promise<AuthResponseDto> {
     // Check if user already exists
@@ -80,7 +80,7 @@ export class AuthService {
     };
   }
 
-  async refreshToken(userId: number, refreshToken: string): Promise<{ accessToken: string }> {
+  async refreshToken(userId: string, refreshToken: string): Promise<{ accessToken: string }> {
     const user = await this.userService.findOne(userId);
 
     const payload: JwtPayload = { sub: user.id, email: user.email };
@@ -89,13 +89,13 @@ export class AuthService {
     return { accessToken };
   }
 
-  async logout(userId: number): Promise<void> {
+  async logout(userId: string): Promise<void> {
     await this.userService.update(userId, {
       refreshToken: undefined,
     });
   }
 
-  private async generateTokens(userId: number, email: string) {
+  private async generateTokens(userId: string, email: string) {
     const payload: JwtPayload = { sub: userId, email };
 
     const [accessToken, refreshToken] = await Promise.all([

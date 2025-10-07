@@ -13,8 +13,12 @@ async function bootstrap() {
     .setTitle('Keyword Helper API')
     .setDescription('The Keyword Helper API documentation')
     .setVersion('1.0')
+    .addTag('App')
     .addTag('auth', 'Authentication operations')
     .addTag('users', 'User management operations')
+    .addTag('app-config', 'Application configuration management')
+    .addTag('projects', 'Project management operations')
+    .addTag('ips', 'IP address management and security')
     .addBearerAuth(
       {
         type: 'http',
